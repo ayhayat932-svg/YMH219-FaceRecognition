@@ -1,0 +1,21 @@
+# Derleme klasörleri
+bin/
+obj/
+.vs/
+out/
+publish/
+
+# Kullanıcıya özel IDE dosyaları
+*.user
+*.suo
+*.rsuser
+.vscode/
+.idea/
+
+# Yüz örnekleri ve yakalanan görüntüler kişisel veridir, depoya eklenmez
+Data/
+Captures/
+
+# Diğer
+*.log
+Thumbs.db
