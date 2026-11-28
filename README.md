@@ -15,6 +15,10 @@ Kameradan veya dosyadan alınan görüntüde yüz bölgeleri **Haar cascade** il
 |---|---|
 | ![Ana ekran](docs/screenshots/ana-ekran.png) | ![Yüz ekleme](docs/screenshots/yuz-ekleme.png) |
 
+> Ekran görüntülerinde gerçek kişi yerine programla çizilmiş **kurgusal karakterler** (Deniz ve Kaan)
+> kullanılmıştır. Görseller `docs/ornek-gorseller/` klasöründedir; uygulamayı denemek için
+> **Görüntü Seç** ile açılıp **Yüz Ekle** ile eğitim verisi olarak kullanılabilir.
+
 ## Özellikler
 
 **Asgari gereksinimler**
@@ -79,7 +83,7 @@ YMH219-FaceRecognition/
 
 ## Kullanım
 
-1. **Kamerayı Başlat** (veya **Görüntü Seç**) — yüzler dikdörtgenle işaretlenir.
+1. **Kamerayı Başlat** (veya **Görüntü Seç** ile `docs/ornek-gorseller/` içinden bir resim) — yüzler dikdörtgenle işaretlenir.
 2. **Yüz Ekle** → etiket adı yazın (ör. `Ahmet`) → **Örnek Ekle** / **5 Örnek Ekle**.
    Farklı açı ve ışıkta her etiket için 10+ örnek önerilir. İkinci etiket için tekrarlayın.
 3. Pencere kapanınca model otomatik eğitilir (ya da **Modeli Eğit**).
