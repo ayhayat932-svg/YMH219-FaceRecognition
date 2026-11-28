@@ -41,6 +41,7 @@ public sealed class MainForm : Form
     };
     private readonly Label _lblConfidence = new() { AutoSize = false, Width = PanelWidth - 30, Height = 22, Text = "Güven: —" };
     private readonly ListBox _lstFaces = new() { Width = PanelWidth - 30, Height = 80 };
+    private readonly Label _lblFaceCount = new() { AutoSize = true, Text = "Algılanan yüzler: 0" };
     private readonly Button _btnAddFace = MakeButton("➕  Yüz Ekle (Eğitim Verisi)...");
     private readonly Button _btnTrain = MakeButton("⚙  Modeli Eğit");
     private readonly Label _lblData = new() { AutoSize = false, Width = PanelWidth - 30, Height = 40 };
@@ -130,7 +131,7 @@ public sealed class MainForm : Form
         };
         side.Controls.Add(MakeGroup("Görüntü Kaynağı", _btnCamera, cameraRow, _btnSelectImage));
         side.Controls.Add(MakeGroup("Tanıma Sonucu", _lblResult, _lblConfidence,
-            new Label { Text = "Algılanan yüzler:", AutoSize = true }, _lstFaces));
+            _lblFaceCount, _lstFaces));
         side.Controls.Add(MakeGroup("Eğitim", _btnAddFace, _btnTrain, _lblData, _lblThreshold, _trkThreshold));
         side.Controls.Add(MakeGroup("Seçenekler", _chkSaveFaces, _btnOpenCaptures, _btnLoadModel));
         side.Controls.Add(privacy);
@@ -396,6 +397,7 @@ public sealed class MainForm : Form
         for (int i = 0; i < faces.Count; i++)
             _lstFaces.Items.Add($"{i + 1}. {faces[i].Result.DisplayText}");
         _lstFaces.EndUpdate();
+        _lblFaceCount.Text = $"Algılanan yüzler: {faces.Count}";
 
         if (faces.Count == 0)
         {
