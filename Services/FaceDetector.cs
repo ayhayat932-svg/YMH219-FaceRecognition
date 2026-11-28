@@ -1,10 +1,10 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 using CvSize = OpenCvSharp.Size;
 
 namespace YMH219_FaceRecognition.Services;
 
 /// <summary>
-/// Haar cascade sınıflandırıcısı ile görüntüdeki yüz bölgelerini bulur.
+/// Haar cascade sÄ±nÄ±flandÄ±rÄ±cÄ±sÄ± ile gÃ¶rÃ¼ntÃ¼deki yÃ¼z bÃ¶lgelerini bulur.
 /// </summary>
 public sealed class FaceDetector : IDisposable
 {
@@ -19,7 +19,7 @@ public sealed class FaceDetector : IDisposable
     {
         if (!File.Exists(cascadePath))
             throw new FileNotFoundException(
-                "Yüz algılama modeli bulunamadı.\n\nBeklenen dosya:\n" + cascadePath, cascadePath);
+                "YÃ¼z algÄ±lama modeli bulunamadÄ±.\n\nBeklenen dosya:\n" + cascadePath, cascadePath);
 
         try
         {
@@ -27,19 +27,19 @@ public sealed class FaceDetector : IDisposable
         }
         catch (Exception ex)
         {
-            throw new InvalidDataException("Model dosyası okunamadı: " + ex.Message, ex);
+            throw new InvalidDataException("Model dosyasÄ± okunamadÄ±: " + ex.Message, ex);
         }
 
         if (_cascade.Empty())
         {
             _cascade.Dispose();
-            throw new InvalidDataException("Model dosyası geçersiz veya boş: " + Path.GetFileName(cascadePath));
+            throw new InvalidDataException("Model dosyasÄ± geÃ§ersiz veya boÅŸ: " + Path.GetFileName(cascadePath));
         }
 
         ModelPath = cascadePath;
     }
 
-    /// <summary>Görüntüdeki tüm yüzleri bulur (birden fazla yüz desteklenir).</summary>
+    /// <summary>GÃ¶rÃ¼ntÃ¼deki tÃ¼m yÃ¼zleri bulur (birden fazla yÃ¼z desteklenir).</summary>
     public Rect[] Detect(Mat frame)
     {
         if (frame.Empty())
@@ -48,7 +48,7 @@ public sealed class FaceDetector : IDisposable
         using var gray = ImageUtils.ToGray(frame);
         Cv2.EqualizeHist(gray, gray);
 
-        // CascadeClassifier thread-safe değildir; kamera ve arayüz aynı anda çağırabilir.
+        // CascadeClassifier thread-safe deÄŸildir; kamera ve arayÃ¼z aynÄ± anda Ã§aÄŸÄ±rabilir.
         lock (_sync)
         {
             return _cascade.DetectMultiScale(

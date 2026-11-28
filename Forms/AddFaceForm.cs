@@ -49,9 +49,8 @@ public sealed class AddFaceForm : Form
 
         var info = new Label
         {
-            AutoSize = false,
-            Width = 390,
-            Height = 54,
+            AutoSize = true,
+            MaximumSize = new System.Drawing.Size(390, 0),
             Text = "Etiket adını yazın (ör. \"Ahmet\") veya listeden seçin, ardından kameraya bakarak " +
                    "farklı açılardan örnek ekleyin. Her etiket için 10+ örnek önerilir.\n" +
                    "Yalnızca rızası olan kişilerin yüzlerini ekleyin."

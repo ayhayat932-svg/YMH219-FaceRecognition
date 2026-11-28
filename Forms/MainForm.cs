@@ -46,7 +46,7 @@ public sealed class MainForm : Form
     private readonly Label _lblData = new() { AutoSize = false, Width = PanelWidth - 30, Height = 40 };
     private readonly TrackBar _trkThreshold = new()
     {
-        Minimum = 20, Maximum = 150, Value = 70, TickFrequency = 10, Width = PanelWidth - 30
+        Minimum = 20, Maximum = 150, Value = 85, TickFrequency = 10, Width = PanelWidth - 30
     };
     private readonly Label _lblThreshold = new() { AutoSize = true };
     private readonly CheckBox _chkSaveFaces = new() { Text = "Algılanan yüzleri klasöre kaydet", AutoSize = true };
@@ -102,7 +102,7 @@ public sealed class MainForm : Form
     {
         Text = "YMH219 - OpenCV ile Yüz Algılama ve Tanıma";
         Font = new Font("Segoe UI", 9.5f);
-        ClientSize = new System.Drawing.Size(1180, 720);
+        ClientSize = new System.Drawing.Size(1180, 770);
         MinimumSize = new System.Drawing.Size(900, 600);
         StartPosition = FormStartPosition.CenterScreen;
 

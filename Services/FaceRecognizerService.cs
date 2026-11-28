@@ -33,7 +33,7 @@ public sealed class FaceRecognizerService : IDisposable
     private Dictionary<int, string> _labelNames = new();
 
     /// <summary>Bu mesafenin üstündeki tahminler "Bilinmeyen" kabul edilir.</summary>
-    public double UnknownThreshold { get; set; } = 70;
+    public double UnknownThreshold { get; set; } = 85;
 
     public bool IsTrained
     {
